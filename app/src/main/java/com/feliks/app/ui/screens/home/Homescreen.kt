@@ -1,0 +1,124 @@
+package com.feliks.app.ui.screens.home
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.feliks.app.ui.theme.FeliksGold
+import com.feliks.app.ui.theme.FeliksMutedText
+import com.feliks.app.ui.theme.FeliksSuccess
+
+
+// First screen
+@Composable
+fun HomeScreen() {
+    // Estudo pessoal = LazyColumn permite rolar a tela verticalmente
+    // Itens carregados quando necessário.
+    LazyColumn(
+        modifier = Modifier
+        .fillMaxSize()
+        .background(MaterialTheme.colorScheme.background),
+        
+        contentPadding = PaddingValues(
+            horizontal = 20.dp,
+            vertical = 24.dp
+        ),
+        
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        // Header
+        item {
+            HeaderSection()
+        }
+        
+        // Title and description
+        item {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = "Visão geral",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.bold,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                
+                Text(
+                    text = "Acompanhe o desempenho dos seus imóveis.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = FeliksMutedText
+                )
+                
+                Text(
+                    text = "Dados de demonstração",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = FeliksGold
+                )
+            }
+        }
+        
+        // Summary
+        item {
+            PortfolioSummaryCard()
+        }
+        
+        item {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "Resumo geral",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    MetricCard(
+                        title = "À venda",
+                        value = "12",
+                        modifier = Modifier.weight(1f),
+                    )
+                    
+                    MetricCard(
+                        title = "Aluguel",
+                        value = "8",
+                        modifier = Modifier.weight(1f),
+                    )
+                    
+                    MetricCard(
+                        title = "Em análise",
+                        value = "4",
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+        
+    }
+}
