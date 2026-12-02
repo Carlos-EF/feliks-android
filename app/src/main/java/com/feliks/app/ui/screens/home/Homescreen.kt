@@ -42,7 +42,7 @@ fun HomeScreen() {
         .background(MaterialTheme.colorScheme.background),
         
         contentPadding = PaddingValues(
-            horinzontal = 20.dp,
+            horizontal = 20.dp,
             vertical = 24.dp
         ),
         
@@ -76,6 +76,47 @@ fun HomeScreen() {
                     style = MaterialTheme.typography.labelMedium,
                     color = FeliksGold
                 )
+            }
+        }
+        
+        // Summary
+        item {
+            PortfolioSummaryCard()
+        }
+        
+        item {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "Resumo geral",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    MetricCard(
+                        title = "À venda",
+                        value = "12",
+                        modifier = Modifier.weight(1f),
+                    )
+                    
+                    MetricCard(
+                        title = "Aluguel",
+                        value = "8",
+                        modifier = Modifier.weight(1f),
+                    )
+                    
+                    MetricCard(
+                        title = "Em análise",
+                        value = "4",
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
         
