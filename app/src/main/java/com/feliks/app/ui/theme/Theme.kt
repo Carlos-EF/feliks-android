@@ -1,7 +1,7 @@
 package com.feliks.app.ui.theme
 
-import androidx.compose.material13.MaterialTheme
-import androidx.compose.material13.darkColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
 
@@ -31,6 +31,6 @@ fun FeliksTheme(
     // Estudo pessoal - MaterialTheme é o tema do Jetpack Compose que padroniza cores, tipografia e formas dos componentes.
     MaterialTheme(
         colorScheme = FeliksDarkColorScheme,
-            content = content
+        content = content
     )
 }

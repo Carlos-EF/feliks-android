@@ -61,7 +61,7 @@ fun HomeScreen() {
                 Text(
                     text = "Visão geral",
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.bold,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
 
@@ -207,7 +207,7 @@ private fun PortfolioSummaryCard() {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
-            containedColor = FeliksGold
+            containerColor = FeliksGold
         )
     ) {
         Column(
@@ -229,7 +229,7 @@ private fun PortfolioSummaryCard() {
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp
                     )
-                    
+
                     Text(
                         text = "24",
                         color = Color(0xFF12161C),
@@ -237,7 +237,7 @@ private fun PortfolioSummaryCard() {
                         fontWeight = FontWeight.ExtraBold
                     )
                 }
-                
+
                 Surface(
                     shape = RoundedCornerShape(50.dp),
                     color = Color.White.copy(alpha = 0.30f)
@@ -250,11 +250,11 @@ private fun PortfolioSummaryCard() {
                         ),
                         color = Color(0xFF302313),
                         fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold 
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
-            
+
             Text(
                 text = "Imóveis no seu portfólio.",
                 color = Color(0xFF302313),
@@ -274,8 +274,8 @@ private fun MetricCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(18.dp),
-        color = CardDefaults.cardColors(
-            containedColor = MaterialTheme.colorScheme.surface
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
         )
     ) {
         Column(
@@ -290,7 +290,7 @@ private fun MetricCard(
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
-            
+
             Text(
                 text = title,
                 color = FeliksMutedText,
@@ -312,8 +312,8 @@ private fun PropertyCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        color = CardDefaults.cardColors(
-            containedColor = MaterialTheme.colorScheme.surface
+        colors = CardDefaults.cardColors(
+            containerColor = FeliksGold
         )
     ) {
         Column(
@@ -335,16 +335,16 @@ private fun PropertyCard(
                         text = name,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 14.dp
+                        fontSize = 14.sp
                     )
-                    
+
                     Text(
                         text = description,
                         color = FeliksMutedText,
                         fontSize = 12.sp
                     )
                 }
-                
+
                 // Property status
                 Surface(
                     shape = RoundedCornerShape(50.dp),
@@ -362,7 +362,7 @@ private fun PropertyCard(
                     )
                 }
             }
-            
+
             Text(
                 text = price,
                 color = FeliksGold,
