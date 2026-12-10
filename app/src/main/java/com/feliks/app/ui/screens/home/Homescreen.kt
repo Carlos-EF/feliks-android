@@ -179,7 +179,7 @@ private fun HeaderSection() {
                 letterSpacing = 1.sp,
             )
         }
-        
+
         // Icon
         Surface(
             shape = CircleShape,
@@ -193,9 +193,73 @@ private fun HeaderSection() {
                     text = "F",
                     color = FeliksGold,
                     fontWeight = FontWeight.Bold,
-                    footSize = 18.sp
+                    fontSize = 18.sp
                 )
             }
+        }
+    }
+}
+
+// Total propertys card
+@Composable
+private fun PortfolioSummaryCard() {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containedColor = FeliksGold
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "IMÓVEIS CADASTRADOS",
+                        color = Color(0xFF302313),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.sp
+                    )
+                    
+                    Text(
+                        text = "24",
+                        color = Color(0xFF12161C),
+                        fontSize = 40.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                
+                Surface(
+                    shape = RoundedCornerShape(50.dp),
+                    color = Color.White.copy(alpha = 0.30f)
+                ) {
+                    Text(
+                        text = "+4 este mês",
+                        modifier = Modifier.padding(
+                            horizontal = 10.dp,
+                            vertical = 7.dp
+                        ),
+                        color = Color(0xFF302313),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold 
+                    )
+                }
+            }
+            
+            Text(
+                text = "Imóveis no seu portfólio.",
+                color = Color(0xFF302313),
+                fontSize = 13.sp
+            )
         }
     }
 }
