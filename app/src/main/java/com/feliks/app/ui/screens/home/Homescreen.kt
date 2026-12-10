@@ -280,8 +280,8 @@ private fun MetricCard(
     ) {
         Column(
             modifier = Modifier
-            .fillMaxWidth()
-            .padding(12.dp),
+                .fillMaxWidth()
+                .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
@@ -299,3 +299,76 @@ private fun MetricCard(
         }
     }
 }
+
+// Show property card
+@Composable
+private fun PropertyCard(
+    name: String,
+    description: String,
+    price: String,
+    status: String,
+    statusColor: Color
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = CardDefaults.cardColors(
+            containedColor = MaterialTheme.colorScheme.surface
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = name,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.dp
+                    )
+                    
+                    Text(
+                        text = description,
+                        color = FeliksMutedText,
+                        fontSize = 12.sp
+                    )
+                }
+                
+                // Property status
+                Surface(
+                    shape = RoundedCornerShape(50.dp),
+                    color = statusColor.copy(alpha = 0.15f)
+                ) {
+                    Text(
+                        text = status,
+                        modifier = Modifier.padding(
+                            horizontal = 10.dp,
+                            vertical = 6.dp
+                        ),
+                        color = statusColor,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            
+            Text(
+                text = price,
+                color = FeliksGold,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+} 
