@@ -263,3 +263,39 @@ private fun PortfolioSummaryCard() {
         }
     }
 }
+
+// Metric card
+@Composable
+private fun MetricCard(
+    title: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        color = CardDefaults.cardColors(
+            containedColor = MaterialTheme.colorScheme.surface
+        )
+    ) {
+        Column(
+            modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = value,
+                color = FeliksGold,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+            
+            Text(
+                text = title,
+                color = FeliksMutedText,
+                fontSize = 11.sp
+            )
+        }
+    }
+}
