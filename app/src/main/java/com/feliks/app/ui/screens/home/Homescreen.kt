@@ -38,21 +38,21 @@ fun HomeScreen() {
     // Itens carregados quando necessário.
     LazyColumn(
         modifier = Modifier
-        .fillMaxSize()
-        .background(MaterialTheme.colorScheme.background),
-        
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+
         contentPadding = PaddingValues(
             horizontal = 20.dp,
             vertical = 24.dp
         ),
-        
+
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         // Header
         item {
             HeaderSection()
         }
-        
+
         // Title and description
         item {
             Column(
@@ -64,13 +64,13 @@ fun HomeScreen() {
                     fontWeight = FontWeight.bold,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
-                
+
                 Text(
                     text = "Acompanhe o desempenho dos seus imóveis.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = FeliksMutedText
                 )
-                
+
                 Text(
                     text = "Dados de demonstração",
                     style = MaterialTheme.typography.labelMedium,
@@ -78,12 +78,12 @@ fun HomeScreen() {
                 )
             }
         }
-        
+
         // Summary
         item {
             PortfolioSummaryCard()
         }
-        
+
         item {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -94,7 +94,7 @@ fun HomeScreen() {
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
-                
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -104,13 +104,13 @@ fun HomeScreen() {
                         value = "12",
                         modifier = Modifier.weight(1f),
                     )
-                    
+
                     MetricCard(
                         title = "Aluguel",
                         value = "8",
                         modifier = Modifier.weight(1f),
                     )
-                    
+
                     MetricCard(
                         title = "Em análise",
                         value = "4",
@@ -119,7 +119,7 @@ fun HomeScreen() {
                 }
             }
         }
-        
+
         // Recent property list
         item {
             Column(
@@ -129,9 +129,9 @@ fun HomeScreen() {
                     text = "Imóveis recentes",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onBackground  
+                    color = MaterialTheme.colorScheme.onBackground
                 )
-                
+
                 PropertyCard(
                     name = "Residencial Alameda",
                     description = "Apartamento • Centro",
@@ -146,6 +146,54 @@ fun HomeScreen() {
                     price = "R$ 3.200/mês",
                     status = "Aluguel",
                     statusColor = FeliksSuccess
+                )
+            }
+        }
+    }
+}
+
+
+// Header with APP name and Icon
+@Composable
+private fun HeaderSection() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = "FELIKS",
+                color = FeliksGold,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 2.sp
+            )
+
+            Text(
+                text = "GESTÃO IMOBILIÁRIA",
+                color = FeliksMutedText,
+                fontSize = 10.sp,
+                letterSpacing = 1.sp,
+            )
+        }
+        
+        // Icon
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceVariant
+        ) {
+            Box(
+                modifier = Modifier.size(44.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "F",
+                    color = FeliksGold,
+                    fontWeight = FontWeight.Bold,
+                    footSize = 18.sp
                 )
             }
         }
