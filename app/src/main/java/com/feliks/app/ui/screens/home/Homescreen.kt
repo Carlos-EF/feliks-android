@@ -120,5 +120,34 @@ fun HomeScreen() {
             }
         }
         
+        // Recent property list
+        item {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "Imóveis recentes",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground  
+                )
+                
+                PropertyCard(
+                    name = "Residencial Alameda",
+                    description = "Apartamento • Centro",
+                    price = "R$ 450.000",
+                    status = "À venda",
+                    statusColor = FeliksGold
+                )
+
+                PropertyCard(
+                    name = "Casa Jardim Europa",
+                    description = "Casa • Jardim Europa",
+                    price = "R$ 3.200/mês",
+                    status = "Aluguel",
+                    statusColor = FeliksSuccess
+                )
+            }
+        }
     }
 }
